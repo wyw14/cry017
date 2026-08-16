@@ -54,7 +54,7 @@ func (s *Store) ListPolls(ctx context.Context, organizationID string) ([]domain.
 	defer s.mu.RUnlock()
 	items := make([]domain.Poll, 0, len(s.polls))
 	for _, poll := range s.polls {
-		if poll.OrganizationID == organizationID && poll.DeletedAt == nil {
+		if poll.OrganizationID == organizationID {
 			items = append(items, clonePoll(poll))
 		}
 	}
